@@ -1,0 +1,141 @@
+.header {
+width: 100%;
+background: #FFFFFF;
+display: flex;
+flex-direction: column;
+gap: 0;
+padding: 0;
+box-sizing: border-box;
+border-bottom: 1px solid #E8D8D8;
+}
+
+.announcement-bar {
+background: #9B6873;
+color: white;
+text-align: center;
+padding: 10px 15px;
+font-size: 11px;
+letter-spacing: 3px;
+width: 100%;
+box-sizing: border-box;
+}
+
+.header-top {
+display: grid;
+grid-template-columns: 1fr 2fr 1fr;
+align-items: center;
+padding: 22px 55px;
+width: 100%;
+box-sizing: border-box;
+}
+
+.header .logo {
+text-decoration: none;
+text-align: center;
+}
+
+.header .logo h1 {
+font-family: Georgia, serif;
+font-size: 32px;
+font-weight: 400;
+letter-spacing: 6px;
+color: #49383A;
+margin: 0;
+white-space: nowrap;
+}
+
+.header .navigation {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 45px;
+padding: 0 20px 18px;
+flex-wrap: wrap;
+}
+
+.header .nav-link {
+position: relative;
+text-decoration: none;
+color: #49383A;
+font-size: 14px;
+letter-spacing: 1px;
+padding: 6px 0;
+transition: color 0.3s ease;
+border: none;
+}
+
+.header .nav-link::after {
+content: "";
+position: absolute;
+left: 0;
+bottom: 0;
+width: 0;
+height: 1px;
+background: #9B6873;
+transition: width 0.3s ease;
+}
+
+.header .nav-link:hover,
+.header .nav-link.active {
+color: #9B6873;
+}
+
+.header .nav-link:hover::after,
+.header .nav-link.active::after {
+width: 100%;
+}
+
+.header .cart-button {
+display: flex;
+align-items: center;
+justify-content: center;
+justify-self: end;
+gap: 8px;
+color: #49383A;
+background: transparent;
+text-decoration: none;
+padding: 8px;
+border: none;
+transition: color 0.3s ease;
+}
+
+.header .cart-button:hover {
+color: #9B6873;
+background: transparent;
+}
+
+.cart-count {
+display: flex;
+align-items: center;
+justify-content: center;
+background: #9B6873;
+color: white;
+min-width: 21px;
+height: 21px;
+border-radius: 50%;
+font-size: 11px;
+}
+
+@media (max-width: 600px) {
+.header-top {
+padding: 18px 15px;
+}
+
+.header .logo h1 {
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.header .navigation {
+    gap: 20px;
+}
+
+.header .nav-link {
+    font-size: 12px;
+}
+
+.announcement-bar {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+}
