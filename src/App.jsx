@@ -9,7 +9,7 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Shop from "./pages/Shop";
 import Cart from "./pages/Cart";
-import Contact from "./pages/contacts";
+import Contact from "./pages/Contacts";
 import ProductDetails from "./pages/ProductDetails";
 import Wishlist from "./pages/Wishlist.jsx";
 import Checkout from "./pages/Checkout";
