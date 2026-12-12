@@ -74,6 +74,47 @@ color: #FFFFFF;
 border-color: #9B6873;
 }
 
+/* Sorting */
+
+.sort-container {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 12px;
+margin: 30px 0 20px;
+}
+
+.sort-container label {
+font-size: 15px;
+color: #49383A;
+}
+
+.sort-select {
+width: 230px;
+max-width: 65%;
+padding: 12px 20px;
+background-color: #FFFFFF;
+border: 1px solid #D8BFC5;
+border-radius: 25px;
+color: #49383A;
+font-size: 14px;
+cursor: pointer;
+box-sizing: border-box;
+transition: 0.3s ease;
+}
+
+.sort-select:hover {
+background-color: #FAF5F2;
+border-color: #9B6873;
+}
+
+.sort-select:focus {
+outline: 2px solid #9B6873;
+outline-offset: 2px;
+}
+
+/* Products Count */
+
 .products-count {
 margin-top: 25px;
 color: #80676A;
@@ -86,11 +127,12 @@ color: #80676A;
 font-size: 18px;
 }
 
-/* Mobile */
+/* Mobile Responsive */
 
 @media (max-width: 600px) {
+
 .shop-page > h1 {
-font-size: 30px;
+    font-size: 30px;
 }
 
 .category-buttons {
@@ -105,47 +147,22 @@ font-size: 30px;
 .search-input {
     font-size: 14px;
 }
-.shop-page .products-section{
+
+.shop-page .products-section {
     padding-top: 10px;
 }
-.shop-page .shop-filters{
+
+.shop-page .shop-filters {
     margin-bottom: 20px;
 }
-.sort-container{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    margin: 25px 0;
+
+.sort-container {
+    gap: 10px;
+    margin: 20px 0;
 }
-.sort-container label{
-    font-size: 14px;
-    color: #49383A;
-}
-.sort-select{
-    width: 230px;
-    max-width: 100%;
-    padding: 12px 18px;
-    background: #FFFFFF;
-    border: 1px solid #D8BFC3;
-    border-radius: 6px;
-    color: #49383A;
-    font-size: 14px;
-    cursor: pointer;
-    outline: none;
-    box-sizing: border-box;
-}
-.sort-select:focus{
-    border-color: #9B6873;
-}
-@media (max-width: 600px){
-    .sort-container{
-        gap: 10px;
-        margin: 20px 0;
-    }
-    .sort-select{
-        width: 190px;
-        font-size: 13px;
-    }
+
+.sort-select {
+    width: 190px;
+    font-size: 13px;
 }
 }
