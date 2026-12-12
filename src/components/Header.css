@@ -20,6 +20,8 @@ width: 100%;
 box-sizing: border-box;
 }
 
+/* HEADER TOP */
+
 .header-top {
 display: grid;
 grid-template-columns: 1fr 2fr 1fr;
@@ -28,6 +30,8 @@ padding: 22px 55px;
 width: 100%;
 box-sizing: border-box;
 }
+
+/* LOGO */
 
 .header .logo {
 text-decoration: none;
@@ -43,6 +47,72 @@ color: #49383A;
 margin: 0;
 white-space: nowrap;
 }
+
+/* HEADER ICONS */
+
+.header-actions {
+display: flex;
+align-items: center;
+justify-content: flex-end;
+justify-self: end;
+gap: 22px;
+}
+
+.header .wishlist-button,
+.header .cart-button {
+position: relative;
+display: flex;
+align-items: center;
+justify-content: center;
+width: 30px;
+height: 30px;
+padding: 0;
+margin: 0;
+color: #49383A;
+background: transparent;
+text-decoration: none;
+border: none;
+transition: color 0.3s ease;
+}
+
+.header .wishlist-button:hover,
+.header .cart-button:hover {
+color: #9B6873;
+background: transparent;
+}
+
+.header-actions svg {
+width: 24px;
+height: 24px;
+flex-shrink: 0;
+}
+
+/* COUNTERS */
+
+.header .wishlist-count,
+.header .cart-count {
+position: absolute;
+top: -6px;
+right: -8px;
+
+min-width: 18px;
+height: 18px;
+padding: 0 4px;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+background: #9B6873;
+color: white;
+
+border-radius: 20px;
+font-size: 10px;
+font-weight: 500;
+box-sizing: border-box;
+}
+
+/* NAVIGATION */
 
 .header .navigation {
 display: flex;
@@ -85,40 +155,13 @@ color: #9B6873;
 width: 100%;
 }
 
-.header .cart-button {
-display: flex;
-align-items: center;
-justify-content: center;
-justify-self: end;
-gap: 8px;
-color: #49383A;
-background: transparent;
-text-decoration: none;
-padding: 8px;
-border: none;
-transition: color 0.3s ease;
-}
-
-.header .cart-button:hover {
-color: #9B6873;
-background: transparent;
-}
-
-.cart-count {
-display: flex;
-align-items: center;
-justify-content: center;
-background: #9B6873;
-color: white;
-min-width: 21px;
-height: 21px;
-border-radius: 50%;
-font-size: 11px;
-}
+/* TABLET AND MOBILE */
 
 @media (max-width: 600px) {
+
 .header-top {
-padding: 18px 15px;
+    padding: 18px 15px;
+    grid-template-columns: 1fr auto 1fr;
 }
 
 .header .logo h1 {
@@ -137,5 +180,49 @@ padding: 18px 15px;
 .announcement-bar {
     font-size: 9px;
     letter-spacing: 2px;
+}
+
+.header-actions {
+    gap: 15px;
+}
+}
+
+@media (max-width: 480px) {
+
+.header-top {
+    padding: 18px 12px;
+}
+
+.header .logo h1 {
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.header-actions {
+    gap: 10px;
+}
+
+.header .wishlist-button,
+.header .cart-button {
+    width: 24px;
+    height: 24px;
+}
+
+.header-actions svg {
+    width: 21px;
+    height: 21px;
+}
+
+.header .wishlist-count,
+.header .cart-count {
+    min-width: 15px;
+    height: 15px;
+    font-size: 9px;
+    right: -5px;
+    top: -5px;
+}
+
+.header .navigation {
+    gap: 16px;
 }
 }

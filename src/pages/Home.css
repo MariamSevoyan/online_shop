@@ -1,0 +1,23 @@
+.view-all-container {
+    display: flex;
+    justify-content: center;
+    padding: 10px 20px 50px;
+    background-color: #E8D8C8;
+}
+
+.view-all-button {
+    display: inline-block;
+    padding: 16px 35px;
+    background-color: #9B6873;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    transition: 0.3s ease;
+}
+
+.view-all-button:hover {
+    background-color: #80535D;
+    transform: translateY(-3px);
+}

@@ -5,7 +5,8 @@ import "./Footer.css";
 function Footer() {
 const [name, setName] = useState("");
 const [email, setEmail] = useState("");
-const [phone, setPhone] = useState("");
+const [password, setPassword] = useState("");
+const [showPassword, setShowPassword] = useState(false);
 const [message, setMessage] = useState("");
 
 const handleSubmit = (event) => {
@@ -16,11 +17,17 @@ const handleSubmit = (event) => {
         return;
     }
 
-    setMessage(`Thank you, ${name}! Your form has been submitted.`);
+    if (password.length < 8) {
+        setMessage("Password must contain at least 8 characters.");
+        return;
+    }
+
+    setMessage(`Thank you, ${name}! Demo form completed successfully.`);
 
     setName("");
     setEmail("");
-    setPhone("");
+    setPassword("");
+    setShowPassword(false);
 };
 
 return (
@@ -58,21 +65,35 @@ return (
                     required
                 />
 
-                <input
-                    type="tel"
-                    placeholder="Enter your phone number"
-                    aria-label="Phone number"
-                    value={phone}
-                    onChange={(event) =>
-                        setPhone(event.target.value)
-                    }
-                    pattern="[+]?[0-9]{8,15}"
-                    title="Enter 8 to 15 digits, with an optional +"
-                    required
-                />
+                <div className="password-wrapper">
+
+                    <input
+                        type={showPassword ? "text" : "password"}
+                        placeholder="Enter your password"
+                        aria-label="Password"
+                        autoComplete="new-password"
+                        value={password}
+                        onChange={(event) =>
+                            setPassword(event.target.value)
+                        }
+                        minLength={8}
+                        required
+                    />
+
+                    <button
+                        type="button"
+                        className="password-toggle"
+                        onClick={() =>
+                            setShowPassword(!showPassword)
+                        }
+                    >
+                        {showPassword ? "Hide" : "Show"}
+                    </button>
+
+                </div>
 
                 <button type="submit">
-                    SUBMIT
+                    SIGN UP
                 </button>
 
             </form>
@@ -123,9 +144,7 @@ return (
 
             <p>Beauty Begins With You ♡</p>
         </div>
-
-    </footer>
+        </footer>
 );
 }
-
 export default Footer;

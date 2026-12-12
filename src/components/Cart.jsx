@@ -1,94 +1,116 @@
+import { Link } from "react-router";
+import { useCart } from "../context/CartContext";
 import "./Cart.css";
-function Cart({ cart, onRemoveFromCart, onUpdateQuantity }) {
-const totalPrice = cart.reduce( (total, product) => total + Number(product.price) * (product.quantity || 1),
- 0
- );
-return ( 
-<section className="cart-page">
-  <h1>SHOPPING BAG</h1>
 
-  <p className="cart-subtitle">
-    YOUR BEAUTY ESSENTIALS
-  </p>
+function Cart() {
+const { cart, removeFromCart, updateQuantity } = useCart();
 
-  {cart.length === 0 ? (
-    <p className="empty-cart">
-      Your shopping bag is empty.
-    </p>
-  ) : (
-    <>
-      <div className="cart-items">
+const totalPrice = cart.reduce(
+    (total, product) =>
+        total + Number(product.price) * (product.quantity ?? 1),
+    0
+);
 
-        {cart.map((product) => (
-          <div className="cart-item" key={product.id}>
+return (
+    <section className="cart-page">
 
-            <img
-              src={product.image}
-              alt={product.name}
-            />
+        <h1>SHOPPING BAG</h1>
 
-            <div className="cart-product-info">
+        <p className="cart-subtitle">
+            YOUR BEAUTY ESSENTIALS
+        </p>
 
-              <h3>{product.name}</h3>
+        {cart.length === 0 ? (
+            <p className="empty-cart">
+                Your shopping bag is empty.
+            </p>
+        ) : (
+            <>
+                <div className="cart-items">
 
-              <p>
-                ${Number(product.price).toFixed(2)}
-              </p>
+                    {cart.map(product => (
+                        <div
+                            className="cart-item"
+                            key={product.id}
+                        >
 
-              <div className="quantity-control">
+                            <img
+                                src={product.image}
+                                alt={product.name}
+                            />
 
-                <button
-                  onClick={() =>
-                    onUpdateQuantity(product.id, -1)
-                  }
-                >
-                  −
-                </button>
+                            <div className="cart-product-info">
 
-                <span>
-                  {product.quantity || 1}
-                </span>
+                                <h3>{product.name}</h3>
 
-                <button
-                  onClick={() =>
-                    onUpdateQuantity(product.id, 1)
-                  }
-                >
-                  +
-                </button>
+                                <p>
+                                    ${Number(product.price).toFixed(2)}
+                                </p>
 
-              </div>
+                                <div className="quantity-control">
 
-            </div>
+                                    <button
+                                        onClick={() =>
+                                            updateQuantity(product.id, -1)
+                                        }
+                                    >
+                                        −
+                                    </button>
 
-            <button
-              className="remove-button"
-              onClick={() =>
-                onRemoveFromCart(product.id)
-              }
-            >
-              Remove
-            </button>
+                                    <span>
+                                        {product.quantity ?? 1}
+                                    </span>
 
-          </div>
-        ))}
+                                    <button
+                                        onClick={() =>
+                                            updateQuantity(product.id, 1)
+                                        }
+                                    >
+                                        +
+                                    </button>
 
-      </div>
+                                </div>
 
-      <div className="cart-total">
+                            </div>
 
-        <h2>
-          Total: ${totalPrice.toFixed(2)}
-        </h2>
+                            <button
+                                className="remove-button"
+                                onClick={() =>
+                                    removeFromCart(product.id)
+                                }
+                            >
+                                Remove
+                            </button>
 
-        <button className="checkout-button">
-          PROCEED TO CHECKOUT
-        </button>
+                        </div>
+                    ))}
 
-      </div>
-    </>
-  )}
+                </div>
 
-</section>
-); }
+                <div className="cart-total">
+
+                    <h2>
+                        Total: ${totalPrice.toFixed(2)}
+                    </h2>
+
+                    <Link
+                        to="/checkout"
+                        className="checkout-button"
+                        style={{
+                            textDecoration: "none",
+                            display: "inline-block",
+                            textAlign: "center"
+                        }}
+                    >
+                        PROCEED TO CHECKOUT
+                    </Link>
+
+                </div>
+            </>
+        )}
+
+    </section>
+);
+}
+
 export default Cart;

@@ -1,0 +1,145 @@
+.wishlist-page {
+min-height: 65vh;
+padding: 60px 40px;
+background: #F5E7E7;
+text-align: center;
+box-sizing: border-box;
+}
+
+.wishlist-page > h1 {
+font-family: Georgia, serif;
+font-size: 36px;
+font-weight: 400;
+letter-spacing: 5px;
+color: #49383A;
+margin: 0 0 15px;
+}
+
+.wishlist-subtitle {
+font-size: 12px;
+letter-spacing: 3px;
+color: #9B6873;
+margin-bottom: 35px;
+}
+
+/* EMPTY WISHLIST */
+
+.empty-wishlist {
+max-width: 550px;
+margin: 40px auto;
+padding: 50px 25px;
+background: #FFFFFF;
+border: 1px solid #E8D8D8;
+border-radius: 12px;
+}
+
+.empty-heart {
+display: block;
+font-size: 75px;
+color: #9B6873;
+line-height: 1;
+margin-bottom: 25px;
+}
+
+.empty-wishlist h2 {
+font-family: Georgia, serif;
+font-size: 27px;
+font-weight: 400;
+color: #49383A;
+margin-bottom: 15px;
+}
+
+.empty-wishlist p {
+font-size: 15px;
+color: #806C70;
+margin-bottom: 30px;
+}
+
+/* EXPLORE BUTTON */
+
+.explore-button {
+display: inline-block;
+padding: 15px 30px;
+background: #9B6873;
+color: #FFFFFF;
+border: 1px solid #9B6873;
+border-radius: 4px;
+text-decoration: none;
+font-size: 12px;
+letter-spacing: 2px;
+transition: all 0.3s ease;
+}
+
+.explore-button:hover {
+background: transparent;
+color: #9B6873;
+}
+
+/* FAVORITE PRODUCTS */
+
+.wishlist-products-count {
+font-size: 14px;
+color: #9B6873;
+margin-bottom: 25px;
+}
+
+.wishlist-page .products-section {
+background: transparent;
+padding: 0;
+}
+
+.wishlist-page .product-list {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 25px;
+max-width: 1400px;
+margin: 0 auto;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+.wishlist-page .product-list {
+grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+.wishlist-page {
+padding: 35px 15px;
+}
+
+.wishlist-page > h1 {
+    font-size: 25px;
+    letter-spacing: 3px;
+}
+
+.wishlist-subtitle {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.wishlist-page .product-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.empty-wishlist {
+    padding: 35px 15px;
+}
+
+.empty-wishlist h2 {
+    font-size: 22px;
+}
+
+.empty-heart {
+    font-size: 60px;
+}
+
+.explore-button {
+    padding: 13px 20px;
+    font-size: 10px;
+}
+}

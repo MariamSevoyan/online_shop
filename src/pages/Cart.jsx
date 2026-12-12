@@ -1,12 +1,9 @@
 import CartContent from "../components/Cart";
 
-function Cart ({ cart, onRemoveFromCart, onUpdateQuantity }){
-    return(
-        <CartContent
-        cart={cart}
-        onRemoveFromCart={onRemoveFromCart}
-        onUpdateQuantity={onUpdateQuantity}
-        />
+function Cart() {
+    return (
+        <CartContent />
     );
 }
+
 export default Cart;

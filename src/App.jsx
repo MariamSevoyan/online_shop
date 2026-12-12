@@ -1,123 +1,104 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Routes, Route } from "react-router";
 
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import Loader from "./components/Loader";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Shop from "./pages/Shop";
 import Cart from "./pages/Cart";
 import Contact from "./pages/contacts";
+import ProductDetails from "./pages/ProductDetails";
+import Wishlist from "./pages/Wishlist.jsx";
+import Checkout from "./pages/Checkout";
+import OrderSuccess from "./pages/OrderSuccess";
 
 import products from "./data/products";
+
 import "./App.css";
 
 function App() {
-const [cart, setCart] = useState([]);
 
-function addToCart(product) {
-setCart((prevCart) => {
-const existingProduct = prevCart.find(
-(item) => item.id === product.id
-);
+const [loading, setLoading] = useState(true);
 
-  if (existingProduct) {
-    return prevCart.map((item) =>
-      item.id === product.id
-        ? {
-            ...item,
-            quantity: (item.quantity ?? 1) + 1
-          }
-        : item
-    );
-  }
+useEffect(() => {
 
-  return [...prevCart, { ...product, quantity: 1 }];
-});
+    const timer = setTimeout(() => {
+        setLoading(false);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+
+}, []);
+
+if (loading) {
+    return <Loader />;
 }
-
-function removeFromCart(id) {
-setCart((prevCart) =>
-prevCart.filter((product) => product.id !== id)
-);
-}
-
-function updateQuantity(id, change) {
-setCart((prevCart) =>
-prevCart.map((product) =>
-product.id === id
-? {
-...product,
-quantity: Math.max(
-1,
-(product.quantity ?? 1) + change
-)
-}
-: product
-)
-);
-}
-
-const cartCount = cart.reduce(
-(total, product) => total + product.quantity,
-0
-);
 
 return (
+    <div className="app">
 
-<div className="app">
+        <Header />
 
-    <Header cartCount={cartCount} />
+        <Routes>
 
-    <Routes>
+            <Route
+                path="/"
+                element={<Home products={products} />}
+            />
 
-      <Route
-        path="/"
-        element={
-          <Home
-            products={products}
-            onAddToCart={addToCart}
-          />
-        }
-      />
+            <Route
+                path="/shop"
+                element={<Shop products={products} />}
+            />
 
-      <Route
-        path="/shop"
-        element={
-          <Shop
-            products={products}
-            onAddToCart={addToCart}
-          />
-        }
-      />
+            <Route
+                path="/shop/:id"
+                element={<ProductDetails products={products} />}
+            />
 
-      <Route
-        path="/cart"
-        element={
-          <Cart
-            cart={cart}
-            onRemoveFromCart={removeFromCart}
-            onUpdateQuantity={updateQuantity}
-          />
-        }
-      />
+            <Route
+                path="/cart"
+                element={<Cart />}
+            />
 
-      <Route path="/about" element={<About />} />
+            <Route
+                path="/wishlist"
+                element={<Wishlist />}
+            />
 
-      <Route path="/contact" element={<Contact />} />
+            <Route
+                path="/checkout"
+                element={<Checkout />}
+            />
 
-      <Route
-        path="*"
-        element={<h1>404 - Page Not Found</h1>}
-      />
+            <Route
+                path="/order-success"
+                element={<OrderSuccess />}
+            />
 
-    </Routes>
+            <Route
+                path="/about"
+                element={<About />}
+            />
 
-    <Footer />
+            <Route
+                path="/contact"
+                element={<Contact />}
+            />
 
-  </div>
+            <Route
+                path="*"
+                element={<h1>404 - Page Not Found</h1>}
+            />
 
+        </Routes>
+
+        <Footer />
+
+    </div>
 );
 }
 

@@ -1,0 +1,151 @@
+.shop-page {
+padding: 40px 0;
+background-color: #F5E7E7;
+text-align: center;
+}
+
+.shop-page > h1 {
+font-family: Georgia, serif;
+font-size: 42px;
+font-weight: 400;
+color: #49383A;
+margin-bottom: 15px;
+}
+
+.shop-page > p {
+color: #80676A;
+font-size: 16px;
+}
+
+.shop-filters {
+max-width: 1200px;
+margin: 35px auto;
+padding: 0 20px;
+}
+
+/* Search */
+
+.search-input {
+display: block;
+width: 100%;
+max-width: 500px;
+margin: 0 auto 25px;
+padding: 15px 25px;
+background-color: #FFFFFF;
+border: 1px solid #DCC5CA;
+border-radius: 30px;
+color: #49383A;
+font-size: 15px;
+box-sizing: border-box;
+outline: none;
+}
+
+.search-input:focus {
+border-color: #9B6873;
+}
+
+/* Categories */
+
+.category-buttons {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 12px;
+}
+
+.category-button {
+padding: 12px 25px;
+background-color: #FFFFFF;
+color: #49383A;
+border: 1px solid #DCC5CA;
+border-radius: 25px;
+font-size: 14px;
+cursor: pointer;
+transition: 0.3s ease;
+}
+
+.category-button:hover {
+background-color: #E8D8C8;
+}
+
+.category-button.active {
+background-color: #9B6873;
+color: #FFFFFF;
+border-color: #9B6873;
+}
+
+.products-count {
+margin-top: 25px;
+color: #80676A;
+font-size: 14px;
+}
+
+.no-products {
+padding: 60px 20px;
+color: #80676A;
+font-size: 18px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+.shop-page > h1 {
+font-size: 30px;
+}
+
+.category-buttons {
+    gap: 8px;
+}
+
+.category-button {
+    padding: 10px 18px;
+    font-size: 13px;
+}
+
+.search-input {
+    font-size: 14px;
+}
+.shop-page .products-section{
+    padding-top: 10px;
+}
+.shop-page .shop-filters{
+    margin-bottom: 20px;
+}
+.sort-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+.sort-container label{
+    font-size: 14px;
+    color: #49383A;
+}
+.sort-select{
+    width: 230px;
+    max-width: 100%;
+    padding: 12px 18px;
+    background: #FFFFFF;
+    border: 1px solid #D8BFC3;
+    border-radius: 6px;
+    color: #49383A;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    box-sizing: border-box;
+}
+.sort-select:focus{
+    border-color: #9B6873;
+}
+@media (max-width: 600px){
+    .sort-container{
+        gap: 10px;
+        margin: 20px 0;
+    }
+    .sort-select{
+        width: 190px;
+        font-size: 13px;
+    }
+}
+}

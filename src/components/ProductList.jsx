@@ -1,25 +1,30 @@
 import ProductCard from "./ProductCard";
 import "./ProductList.css";
 
-function ProductList({ products, onAddToCart }) {
+function ProductList({
+products,
+showHeading = true
+}) {
 return (
 <section className="products-section">
 
-        <div className="products-heading">
+        {showHeading && (
+            <div className="products-heading">
 
-            <span className="products-label">
-                BEAUTY ESSENTIALS
-            </span>
+                <span className="products-label">
+                    BEAUTY ESSENTIALS
+                </span>
 
-            <h2>Our Best Sellers</h2>
+                <h2>Our Best Sellers</h2>
 
-            <div className="heading-line"></div>
+                <div className="heading-line"></div>
 
-            <p className="products-subtitle">
-                Discover our most loved beauty products
-            </p>
+                <p className="products-subtitle">
+                    Discover our most loved beauty products
+                </p>
 
-        </div>
+            </div>
+        )}
 
         {products.length === 0 ? (
             <p className="empty-products">
@@ -31,7 +36,6 @@ return (
                     <ProductCard
                         key={product.id}
                         product={product}
-                        onAddToCart={onAddToCart}
                     />
                 ))}
             </div>

@@ -1,0 +1,91 @@
+.loader-screen {
+position: fixed;
+inset: 0;
+z-index: 10000;
+background: #F5E7E7;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+}
+
+.loader-logo {
+font-family: Georgia, serif;
+font-size: 45px;
+font-weight: 400;
+letter-spacing: 8px;
+color: #49383A;
+margin: 0;
+animation: loaderFade 1s ease;
+}
+
+.loader-text {
+font-size: 14px;
+letter-spacing: 3px;
+color: #9B6873;
+margin: 20px 0 30px;
+}
+
+.loader-track {
+width: 200px;
+height: 4px;
+background: #E1C9CE;
+border-radius: 10px;
+overflow: hidden;
+}
+
+.loader-progress {
+height: 100%;
+background: #9B6873;
+border-radius: 10px;
+animation: loadingProgress 2s linear forwards;
+}
+
+@keyframes loadingProgress {
+from {
+width: 0%;
+}
+
+to {
+    width: 100%;
+}
+}
+
+@keyframes loaderFade {
+from {
+opacity: 0;
+transform: translateY(10px);
+}
+
+to {
+    opacity: 1;
+    transform: translateY(0);
+}
+}
+
+@media (max-width: 600px) {
+.loader-logo {
+font-size: 28px;
+letter-spacing: 5px;
+}
+
+.loader-text {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.loader-track {
+    width: 160px;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+.loader-logo,
+.loader-progress {
+animation: none;
+}
+
+.loader-progress {
+    width: 100%;
+}
+}

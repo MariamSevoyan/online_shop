@@ -1,11 +1,11 @@
 import ShopContent from "../Shop";
 
-function Shop ({ products, onAddToCart }){
+function Shop({ products }) {
     return (
         <ShopContent
-        products={products}
-        onAddToCart={onAddToCart}
+            products={products}
         />
     );
 }
+
 export default Shop;
