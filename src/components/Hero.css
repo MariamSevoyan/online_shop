@@ -22,14 +22,14 @@ animation: fadeIn 1s ease;
 }
 
 .hero-subtitle {
-color: #9B6873;
+color: var(--accent-color);
 letter-spacing: 3px;
 font-size: 12px;
 font-weight: 500;
 }
 
 .hero h2 {
-color: #49383A;
+color: var(--text-color);
 font-family: Georgia, serif;
 font-size: clamp(40px, 4.5vw, 65px);
 font-weight: 400;
@@ -39,7 +39,7 @@ margin: 25px 0;
 
 .hero h2 span {
 display: block;
-color: #9B6873;
+color: var(--accent-color);
 font-style: italic;
 }
 
@@ -66,7 +66,7 @@ transition: all 0.3s ease;
 
 .hero-button:hover {
 background-color: transparent;
-color: #9B6873;
+color: var(--accent-color);
 transform: translateY(-3px);
 }
 
@@ -87,10 +87,38 @@ transition: transform 0.7s ease;
 transform: scale(1.04);
 }
 
+/* DARK MODE */
+
+[data-theme="dark"] .hero {
+background: linear-gradient(
+120deg,
+#211B20,
+#49303D
+);
+}
+
+[data-theme="dark"] .hero-description {
+color: var(--secondary-text);
+}
+
+[data-theme="dark"] .hero-button {
+background-color: #D9A6B3;
+color: #211B20;
+border-color: #D9A6B3;
+}
+
+[data-theme="dark"] .hero-button:hover {
+background-color: transparent;
+color: #D9A6B3;
+}
+
+/* ANIMATION */
+
 @keyframes fadeIn {
+
 from {
-opacity: 0;
-transform: translateY(20px);
+    opacity: 0;
+    transform: translateY(20px);
 }
 
 to {
@@ -99,9 +127,12 @@ to {
 }
 }
 
+/* MOBILE RESPONSIVE */
+
 @media (max-width: 768px) {
+
 .hero {
-grid-template-columns: 1fr;
+    grid-template-columns: 1fr;
 }
 
 .hero-content {

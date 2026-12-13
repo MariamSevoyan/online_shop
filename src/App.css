@@ -5,9 +5,9 @@ box-sizing: border-box;
 }
 body {
 margin: 0;
-background-color: #F5E7E7;
+background-color: var(--page-bg);
 font-family: Arial, sans-serif;
-color: #49383A;
+color: var(--text-color);
 }
 #root {
 width: 100%;
@@ -19,10 +19,12 @@ padding: 0;
 .app {
 width: 100%;
 min-height: 100vh;
-background-color: #F5E7E7;
-color: #49383A;
+background-color: var(--page-bg);
+color: var(--text-color);
 display: flex;
 flex-direction: column;
+transition: background-color 0.3s ease,
+color 0.3s ease;
 }
 button,
 input,
@@ -40,7 +42,7 @@ min-height: 70vh;
 background-color: #FAF3EF;
 }
 .shop-page h1 {
-color: #49383A;
+color: var(--text-color);
 font-family: Georgia, serif;
 font-size: 42px;
 font-weight: 400;
@@ -48,7 +50,7 @@ margin-bottom: 15px;
 letter-spacing: 2px;
 }
 .shop-page > p {
-color: #9B6873;
+color: var(--accent-color);
 font-size: 16px;
 line-height: 1.7;
 margin-bottom: 30px;
@@ -57,17 +59,28 @@ margin-bottom: 30px;
 background-color: #9B6873;
 color: #FFFFFF;
 }
-/* Tablet */
+/* DARK MODE */
+[data-theme="dark"] .shop-page {
+background-color: var(--page-bg);
+}
+[data-theme="dark"] .shop-page h1 {
+color: var(--text-color);
+}
+[data-theme="dark"] .shop-page > p {
+color: var(--secondary-text);
+}
+/* TABLET */
 @media (max-width: 1000px) {
 .shop-page {
-padding: 45px 30px;
+    padding: 45px 30px;
 }
 }
-/* Mobile */
+/* MOBILE */
 @media (max-width: 600px) {
 .shop-page {
-padding: 35px 15px;
+    padding: 35px 15px;
 }
+
 .shop-page h1 {
     font-size: 30px;
 }

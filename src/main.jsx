@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router";
 
 import { CartProvider } from "./context/CartContext";
 import { WishlistProvider } from "./context/WishlistContext.jsx";
+import { ThemeProvider } from "./context/ThemeContext";
 
 import App from "./App.jsx";
 import "./index.css";
@@ -11,12 +12,14 @@ import "./index.css";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-     <CartProvider>
-      <WishlistProvider>
+     <ThemeProvider>
+      <CartProvider>
+       <WishlistProvider>
     <App />
-    </WishlistProvider>
+       </WishlistProvider>
       </CartProvider>
-    </BrowserRouter>
+     </ThemeProvider>
+   </BrowserRouter>
   </StrictMode>
 );
   

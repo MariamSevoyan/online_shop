@@ -9,9 +9,9 @@ gap: 15px;
 width: 340px;
 max-width: calc(100% - 30px);
 padding: 20px;
-background: #FFFFFF;
+background: var(--card-bg);
 border: 1px solid #E8D8D8;
-border-left: 4px solid #9B6873;
+border-left: 4px solid var(--accent-color);
 border-radius: 10px;
 box-shadow: 0 8px 30px rgba(73, 56, 58, 0.15);
 box-sizing: border-box;
@@ -23,8 +23,8 @@ width: 45px;
 height: 45px;
 flex-shrink: 0;
 border-radius: 50%;
-background: #F5E7E7;
-color: #9B6873;
+background: var(--page-bg);
+color: var(--accent-color);
 display: flex;
 justify-content: center;
 align-items: center;
@@ -39,7 +39,7 @@ min-width: 0;
 .notification-content h4 {
 font-size: 15px;
 font-weight: 600;
-color: #49383A;
+color: var(--text-color);
 margin: 0 0 6px;
 }
 
@@ -53,20 +53,35 @@ overflow-wrap: anywhere;
 .notification-close {
 background: transparent;
 border: none;
-color: #9B6873;
+color: var(--accent-color);
 font-size: 25px;
 cursor: pointer;
 padding: 0;
 }
 
 .notification-close:hover {
-color: #49383A;
+color: var(--text-color);
 }
 
+/* DARK MODE */
+
+[data-theme="dark"] .cart-notification {
+border-color: var(--border-color);
+border-left-color: var(--accent-color);
+box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .notification-content p {
+color: var(--secondary-text);
+}
+
+/* ANIMATION */
+
 @keyframes notificationSlide {
+
 from {
-opacity: 0;
-transform: translateX(30px);
+    opacity: 0;
+    transform: translateX(30px);
 }
 
 to {
@@ -75,11 +90,14 @@ to {
 }
 }
 
+/* MOBILE RESPONSIVE */
+
 @media (max-width: 600px) {
+
 .cart-notification {
-top: 15px;
-right: 15px;
-padding: 15px;
+    top: 15px;
+    right: 15px;
+    padding: 15px;
 }
 
 .notification-content h4 {
@@ -93,5 +111,14 @@ padding: 15px;
 .notification-icon {
     width: 35px;
     height: 35px;
+}
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+.cart-notification {
+    animation: none;
 }
 }

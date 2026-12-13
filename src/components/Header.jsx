@@ -1,12 +1,14 @@
 import { Link, NavLink } from "react-router";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
+import { useTheme } from "../context/ThemeContext";
 import "./Header.css";
 
 function Header() {
 
 const { cartCount } = useCart();
 const { wishlistCount } = useWishlist();
+const { theme, toggleTheme } = useTheme();
 
 const getLinkClass = ({ isActive }) =>
     isActive ? "nav-link active" : "nav-link";
@@ -27,6 +29,43 @@ return (
             </Link>
 
             <div className="header-actions">
+
+                <button
+                    type="button"
+                    className="theme-button"
+                    onClick={toggleTheme}
+                    aria-label={
+                        theme === "light"
+                            ? "Switch to dark mode"
+                            : "Switch to light mode"
+                    }
+                >
+                    {theme === "light" ? (
+                        <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                        >
+                            <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z" />
+                        </svg>
+                    ) : (
+                        <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                        >
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5" />
+                        </svg>
+                    )}
+                </button>
 
                 <Link
                     to="/wishlist"
@@ -84,7 +123,7 @@ return (
             </NavLink>
 
             <NavLink to="/about" className={getLinkClass}>
-                About Us
+            About Us
             </NavLink>
 
             <NavLink to="/shop" className={getLinkClass}>

@@ -7,6 +7,7 @@ gap: 0;
 padding: 0;
 box-sizing: border-box;
 border-bottom: 1px solid #E8D8D8;
+transition: background 0.3s ease;
 }
 
 .announcement-bar {
@@ -58,6 +59,7 @@ justify-self: end;
 gap: 22px;
 }
 
+.header .theme-button,
 .header .wishlist-button,
 .header .cart-button {
 position: relative;
@@ -72,9 +74,11 @@ color: #49383A;
 background: transparent;
 text-decoration: none;
 border: none;
+cursor: pointer;
 transition: color 0.3s ease;
 }
 
+.header .theme-button:hover,
 .header .wishlist-button:hover,
 .header .cart-button:hover {
 color: #9B6873;
@@ -94,18 +98,14 @@ flex-shrink: 0;
 position: absolute;
 top: -6px;
 right: -8px;
-
 min-width: 18px;
 height: 18px;
 padding: 0 4px;
-
 display: flex;
 align-items: center;
 justify-content: center;
-
 background: #9B6873;
 color: white;
-
 border-radius: 20px;
 font-size: 10px;
 font-weight: 500;
@@ -155,7 +155,60 @@ color: #9B6873;
 width: 100%;
 }
 
+/* DARK MODE */
+
+[data-theme="dark"] .header {
+background: #211B20;
+border-bottom-color: #49383A;
+}
+
+[data-theme="dark"] .announcement-bar {
+background: #754B58;
+}
+
+[data-theme="dark"] .header .logo h1 {
+color: #F5E7E7;
+}
+
+[data-theme="dark"] .header .nav-link {
+color: #F5E7E7;
+}
+
+[data-theme="dark"] .header .theme-button,
+[data-theme="dark"] .header .wishlist-button,
+[data-theme="dark"] .header .cart-button {
+color: #F5E7E7;
+}
+
+[data-theme="dark"] .header .theme-button:hover,
+[data-theme="dark"] .header .wishlist-button:hover,
+[data-theme="dark"] .header .cart-button:hover,
+[data-theme="dark"] .header .nav-link:hover,
+[data-theme="dark"] .header .nav-link.active {
+color: #D9A6B3;
+}
+
+[data-theme="dark"] .header .nav-link::after {
+background: #D9A6B3;
+}
+
 /* TABLET AND MOBILE */
+
+@media (max-width: 768px) {
+
+.header-top {
+    padding: 18px 20px;
+}
+
+.header .logo h1 {
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+.header-actions {
+    gap: 15px;
+}
+}
 
 @media (max-width: 600px) {
 
@@ -183,7 +236,7 @@ width: 100%;
 }
 
 .header-actions {
-    gap: 15px;
+    gap: 12px;
 }
 }
 
@@ -191,6 +244,16 @@ width: 100%;
 
 .header-top {
     padding: 18px 12px;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+}
+
+.header-space {
+    display: none;
+}
+
+.header .logo {
+    text-align: left;
 }
 
 .header .logo h1 {
@@ -202,10 +265,11 @@ width: 100%;
     gap: 10px;
 }
 
+.header .theme-button,
 .header .wishlist-button,
 .header .cart-button {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
 }
 
 .header-actions svg {

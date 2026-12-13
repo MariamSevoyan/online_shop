@@ -1,21 +1,22 @@
 .contact-page {
 background: #FAF5F2;
-color: #49383A;
+color: var(--text-color);
+transition: background-color 0.3s ease;
 }
 
-/* Contact Hero */
+/* CONTACT HERO */
 
 .contact-hero {
 text-align: center;
 padding: 70px 20px;
-background: #F5E7E7;
+background: var(--page-bg);
 }
 
 .contact-hero span,
 .contact-info > span {
 font-size: 12px;
 letter-spacing: 3px;
-color: #9B6873;
+color: var(--accent-color);
 }
 
 .contact-hero h1 {
@@ -28,7 +29,7 @@ margin: 18px 0;
 .contact-line {
 width: 60px;
 height: 2px;
-background: #9B6873;
+background: var(--accent-color);
 margin: 20px auto;
 }
 
@@ -39,7 +40,7 @@ font-size: 19px;
 color: #806C70;
 }
 
-/* Contact Container */
+/* CONTACT CONTAINER */
 
 .contact-container {
 max-width: 1150px;
@@ -61,7 +62,7 @@ margin: 20px 0;
 .contact-info > p {
 font-size: 16px;
 line-height: 1.8;
-color: #49383A;
+color: var(--text-color);
 margin-bottom: 35px;
 }
 
@@ -71,7 +72,7 @@ align-items: center;
 gap: 20px;
 padding: 22px;
 margin-bottom: 18px;
-background: white;
+background: var(--card-bg);
 border: 1px solid #E8D8D8;
 border-radius: 8px;
 transition: transform 0.3s ease;
@@ -88,9 +89,9 @@ flex-shrink: 0;
 display: flex;
 align-items: center;
 justify-content: center;
-background: #F5E7E7;
+background: var(--page-bg);
 border-radius: 50%;
-color: #9B6873;
+color: var(--accent-color);
 font-size: 28px;
 }
 
@@ -107,13 +108,13 @@ color: #806C70;
 margin: 0;
 }
 
-/* Contact Form */
+/* CONTACT FORM */
 
 .contact-form {
 min-width: 0;
 display: flex;
 flex-direction: column;
-background: white;
+background: var(--card-bg);
 padding: 40px;
 border: 1px solid #E8D8D8;
 border-radius: 10px;
@@ -129,7 +130,7 @@ margin: 0 0 30px;
 
 .contact-form label {
 font-size: 14px;
-color: #49383A;
+color: var(--text-color);
 margin-bottom: 8px;
 }
 
@@ -144,14 +145,14 @@ border-radius: 5px;
 background: #FAF5F2;
 font-family: inherit;
 font-size: 14px;
-color: #49383A;
+color: var(--text-color);
 outline: none;
 transition: border-color 0.3s ease;
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-border-color: #9B6873;
+border-color: var(--accent-color);
 box-shadow: 0 0 0 2px #F5E7E7;
 }
 
@@ -180,8 +181,8 @@ background: #80535D;
 .contact-success {
 padding: 15px;
 margin-top: 20px;
-background: #F5E7E7;
-color: #49383A;
+background: var(--page-bg);
+color: var(--text-color);
 border: 1px solid #E1C9CE;
 border-radius: 5px;
 font-size: 14px;
@@ -196,11 +197,11 @@ text-align: center;
 margin-top: 15px;
 }
 
-/* Bottom Banner */
+/* BOTTOM BANNER */
 
 .contact-banner {
 text-align: center;
-background: #E8D8C8;
+background: var(--section-bg);
 padding: 60px 20px;
 }
 
@@ -216,7 +217,70 @@ font-size: 15px;
 color: #806C70;
 }
 
-/* Tablet Responsive */
+/* DARK MODE */
+
+[data-theme="dark"] .contact-page {
+background: var(--page-bg);
+}
+
+[data-theme="dark"] .contact-hero {
+background: var(--section-bg);
+}
+
+[data-theme="dark"] .contact-hero p,
+[data-theme="dark"] .contact-info-card p,
+[data-theme="dark"] .contact-demo,
+[data-theme="dark"] .contact-banner p {
+color: var(--secondary-text);
+}
+
+[data-theme="dark"] .contact-info-card,
+[data-theme="dark"] .contact-form {
+border-color: var(--border-color);
+}
+
+[data-theme="dark"] .contact-form {
+box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .contact-form input,
+[data-theme="dark"] .contact-form textarea {
+background: var(--page-bg);
+color: var(--text-color);
+border-color: var(--border-color);
+}
+
+[data-theme="dark"] .contact-form input::placeholder,
+[data-theme="dark"] .contact-form textarea::placeholder {
+color: var(--secondary-text);
+}
+
+[data-theme="dark"] .contact-form input:focus,
+[data-theme="dark"] .contact-form textarea:focus {
+border-color: var(--accent-color);
+box-shadow: 0 0 0 2px rgba(217, 166, 179, 0.15);
+}
+
+[data-theme="dark"] .contact-submit {
+background: #D9A6B3;
+color: #211B20;
+}
+
+[data-theme="dark"] .contact-submit:hover {
+background: #E8BCC8;
+}
+
+[data-theme="dark"] .contact-success {
+background: var(--section-bg);
+color: var(--text-color);
+border-color: var(--border-color);
+}
+
+[data-theme="dark"] .contact-banner {
+background: var(--card-bg);
+}
+
+/* TABLET RESPONSIVE */
 
 @media (max-width: 1024px) {
 
@@ -234,7 +298,7 @@ color: #806C70;
 }
 }
 
-/* Mobile Responsive */
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 768px) {
 
@@ -270,5 +334,10 @@ color: #806C70;
 
 .contact-info-card {
     padding: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    font-size: 16px;
 }
 }
