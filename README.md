@@ -1,16 +1,75 @@
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+HUDA BEAUTY — Online Cosmetics Shop
+About the Project
+HUDA BEAUTY is a responsive online cosmetics shop developed using React and Vite.
+This project was created for educational purposes to demonstrate React development skills and modern web design.
+Features
+Home Page
+Shop Page with 24 Products
+Product Search
+Category Filtering
+Price Sorting
+Dynamic Product Details
+Shopping Cart
+Product Quantity Management
+Wishlist
+Checkout Page
+Order Confirmation
+Discount Codes
+Product Reviews and Ratings
+Related Products
+Recently Viewed Products
+Dark and Light Mode
+Add to Cart Notifications
+Loading Animation
+About Us Page
+Contact Form
+Responsive Design
+Technologies Used
+React
+Vite
+JavaScript (ES6+)
+HTML5
+CSS3
+React Router
+Context API
+LocalStorage
+Git and GitHub
+React Hooks Used
+useState
+useEffect
+useContext
+useMemo
+useRef
+useParams
+useNavigate
+Discount Codes
+Code Discount
+BEAUTY10 10%
+WELCOME15 15%
+HUDA20 20%
+Installation
+Clone the repository:
+git clone https://github.com/MariamSevoyan/online_shop.git
+Open the project folder:
+cd online_shop
+Install dependencies:
+npm install
+Start the development server:
+npm run dev
+Responsive Design
+The website is designed for:
+Desktop
+Tablet
+Mobile
+Data Storage
+Products are stored in a local JavaScript array.
+Shopping cart, wishlist, reviews, recently viewed products and theme preferences are saved using LocalStorage.
+Project Purpose
+This is an educational frontend project.
+It does not use a backend, external API, real payment system or email service. Checkout and contact forms are for demonstration purposes.
+This project is not affiliated with the official HUDA BEAUTY brand.
+Author
+Mariam Sevoyan
+European College
+Programming — Second Year Student
+2026

@@ -3,7 +3,14 @@ import { Link, useNavigate } from "react-router";
 import { useCart } from "../context/CartContext";
 import "./Checkout.css";
 
+const discountCodes = {
+BEAUTY10: 10,
+HUDA20: 20,
+WELCOME15: 15
+};
+
 function Checkout() {
+
 const { cart, removeFromCart } = useCart();
 const navigate = useNavigate();
 
@@ -15,13 +22,51 @@ const [formData, setFormData] = useState({
     city: ""
 });
 
+const [discountCode, setDiscountCode] = useState("");
+const [discount, setDiscount] = useState(0);
+const [discountMessage, setDiscountMessage] = useState("");
+
 const totalPrice = cart.reduce(
     (total, product) =>
         total + Number(product.price) * product.quantity,
     0
 );
 
+const discountAmount = totalPrice * discount / 100;
+
+const finalPrice = totalPrice - discountAmount;
+
+function applyDiscount() {
+
+    const code = discountCode.trim().toUpperCase();
+
+    if (Object.hasOwn(discountCodes, code)) {
+
+        setDiscount(discountCodes[code]);
+
+        setDiscountMessage(
+            `${discountCodes[code]}% discount applied successfully!`
+        );
+
+    } else {
+
+        setDiscount(0);
+
+        setDiscountMessage("Invalid discount code.");
+
+    }
+}
+
+function removeDiscount() {
+
+    setDiscount(0);
+    setDiscountCode("");
+    setDiscountMessage("");
+
+}
+
 function handleChange(event) {
+
     const { name, value } = event.target;
 
     setFormData(prev => ({
@@ -31,6 +76,7 @@ function handleChange(event) {
 }
 
 function handleSubmit(event) {
+
     event.preventDefault();
 
     if (cart.length === 0) return;
@@ -43,18 +89,22 @@ function handleSubmit(event) {
 }
 
 if (cart.length === 0) {
+
     return (
         <div className="checkout-empty">
+
             <h1>Your shopping bag is empty</h1>
 
             <Link to="/shop">
                 Continue Shopping
             </Link>
+
         </div>
     );
 }
 
 return (
+
     <section className="checkout-page">
 
         <h1>CHECKOUT</h1>
@@ -73,6 +123,7 @@ return (
                 <h2>Shipping Information</h2>
 
                 <label>Full Name</label>
+
                 <input
                     type="text"
                     name="fullName"
@@ -83,6 +134,7 @@ return (
                 />
 
                 <label>Email Address</label>
+
                 <input
                     type="email"
                     name="email"
@@ -93,6 +145,7 @@ return (
                 />
 
                 <label>Phone Number</label>
+
                 <input
                     type="tel"
                     name="phone"
@@ -103,6 +156,7 @@ return (
                 />
 
                 <label>City</label>
+
                 <input
                     type="text"
                     name="city"
@@ -113,6 +167,7 @@ return (
                 />
 
                 <label>Shipping Address</label>
+
                 <input
                     type="text"
                     name="address"
@@ -129,8 +184,9 @@ return (
                 <h2>Order Summary</h2>
 
                 {cart.map(product => (
+
                     <div
-                        className="checkout-product"
+                    className="checkout-product"
                         key={product.id}
                     >
 
@@ -156,21 +212,118 @@ return (
                             </p>
 
                         </div>
-                        </div>
+
+                    </div>
+
                 ))}
+
+                <div className="discount-section">
+
+                    <label htmlFor="discount-code">
+                        Discount Code
+                    </label>
+
+                    <div className="discount-input-group">
+
+                        <input
+                            id="discount-code"
+                            type="text"
+                            placeholder="Enter discount code"
+                            value={discountCode}
+                            onChange={event => {
+                                setDiscountCode(event.target.value);
+                                setDiscount(0);
+                                setDiscountMessage("");
+                            }}
+                            onKeyDown={event => {
+                                if (event.key === "Enter") {
+                                    event.preventDefault();
+                                    applyDiscount();
+                                }
+                            }}
+                        />
+
+                        <button
+                            type="button"
+                            className="apply-discount-button"
+                            onClick={applyDiscount}
+                        >
+                            APPLY
+                        </button>
+
+                    </div>
+
+                    {discountMessage && (
+
+                        <p
+                            role="status"
+                            className={
+                                discount > 0
+                                    ? "discount-message success"
+                                    : "discount-message error"
+                            }
+                        >
+                            {discountMessage}
+                        </p>
+
+                    )}
+
+                    {discount > 0 && (
+
+                        <button
+                            type="button"
+                            className="remove-discount-button"
+                            onClick={removeDiscount}
+                        >
+                            Remove discount
+                        </button>
+
+                    )}
+
+                </div>
+
+                <div className="price-summary">
+
+                    <div className="price-row">
+
+                        <span>Subtotal</span>
+
+                        <span>
+                            ${totalPrice.toFixed(2)}
+                        </span>
+
+                    </div>
+
+                    {discount > 0 && (
+
+                        <div className="price-row discount-row">
+
+                            <span>
+                                Discount ({discount}%)
+                            </span>
+
+                            <span>
+                                -${discountAmount.toFixed(2)}
+                            </span>
+
+                        </div>
+
+                    )}
+
+                </div>
 
                 <div className="checkout-total">
 
                     <span>Total</span>
 
                     <strong>
-                        ${totalPrice.toFixed(2)}
+                        ${finalPrice.toFixed(2)}
                     </strong>
 
                 </div>
 
                 <button
-                    type="submit"
+                type="submit"
                     className="place-order-button"
                 >
                     PLACE ORDER

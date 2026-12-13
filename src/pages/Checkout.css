@@ -291,3 +291,147 @@ background: #E8BCC8;
     font-size: 16px;
 }
 }
+/* DISCOUNT CODE */
+
+.discount-section {
+margin: 25px 0;
+padding: 20px 0;
+border-top: 1px solid var(--border-color);
+border-bottom: 1px solid var(--border-color);
+}
+
+.discount-section label {
+display: block;
+font-size: 14px;
+font-weight: 500;
+color: var(--text-color);
+margin-bottom: 12px;
+}
+
+.discount-input-group {
+display: flex;
+gap: 10px;
+}
+
+.discount-input-group input {
+flex: 1;
+min-width: 0;
+padding: 13px;
+border: 1px solid var(--border-color);
+border-radius: 5px;
+background: var(--page-bg);
+color: var(--text-color);
+font-size: 14px;
+outline: none;
+}
+
+.discount-input-group input:focus {
+border-color: var(--accent-color);
+}
+
+.apply-discount-button {
+padding: 12px 20px;
+background: #9B6873;
+color: #FFFFFF;
+border: 1px solid #9B6873;
+border-radius: 5px;
+font-size: 11px;
+letter-spacing: 1px;
+cursor: pointer;
+transition: 0.3s ease;
+}
+
+.apply-discount-button:hover {
+background: #80535D;
+}
+
+.discount-message {
+font-size: 13px;
+line-height: 1.5;
+margin-top: 12px;
+}
+
+.discount-message.success {
+color: #38794B;
+}
+
+.discount-message.error {
+color: #B83B4B;
+}
+
+.remove-discount-button {
+background: transparent;
+border: none;
+color: var(--accent-color);
+font-size: 12px;
+text-decoration: underline;
+cursor: pointer;
+padding: 0;
+margin-top: 10px;
+}
+
+.price-summary {
+margin: 20px 0;
+}
+
+.price-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+font-size: 15px;
+color: var(--text-color);
+margin-bottom: 12px;
+}
+
+.discount-row {
+color: #38794B;
+}
+
+/* DISCOUNT DARK MODE */
+
+[data-theme="dark"] .apply-discount-button {
+background: #D9A6B3;
+border-color: #D9A6B3;
+color: #211B20;
+}
+
+[data-theme="dark"] .apply-discount-button:hover {
+background: #E8BCC8;
+}
+
+[data-theme="dark"] .discount-message.success,
+[data-theme="dark"] .discount-row {
+color: #91D5A5;
+}
+
+[data-theme="dark"] .discount-message.error {
+color: #FF9CA8;
+}
+
+/* DISCOUNT MOBILE RESPONSIVE */
+
+@media (max-width: 650px) {
+
+.discount-input-group {
+    gap: 8px;
+}
+
+.discount-input-group input {
+    font-size: 16px;
+    padding: 12px 10px;
+}
+
+.apply-discount-button {
+    padding: 12px 15px;
+    font-size: 10px;
+}
+
+.price-row {
+    font-size: 14px;
+}
+
+.discount-message {
+    font-size: 12px;
+}
+}
